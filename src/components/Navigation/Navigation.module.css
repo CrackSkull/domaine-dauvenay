@@ -1,0 +1,105 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-navigation);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-lg);
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition: background 0.5s ease;
+}
+
+.headerRevealed {
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 239, 230, 0.42) 0%,
+    rgba(244, 239, 230, 0.14) 62%,
+    rgba(244, 239, 230, 0) 100%
+  );
+  border-bottom-color: transparent;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-shadow: 0 1px 12px rgba(244, 239, 230, 0.65);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.brandVisible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.navVisible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.chapterList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chapterButton {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(31, 28, 25, 0.72);
+  text-shadow: 0 1px 10px rgba(244, 239, 230, 0.65);
+  padding: 0.25rem 0;
+  transition: color 0.25s ease;
+}
+
+.chapterButton:hover,
+.chapterButtonActive {
+  color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 var(--space-md);
+  }
+
+  .chapterList {
+    gap: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .brand,
+  .nav {
+    transition: none;
+  }
+}

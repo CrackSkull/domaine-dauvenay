@@ -1,0 +1,35 @@
+:root {
+  /* Warm ivory & pale limestone editorial luxury palette */
+  --color-bg: #f4efe6;
+  --color-surface: rgba(244, 239, 230, 0.86);
+  --color-text: #1f1c19;
+  --color-text-muted: rgba(31, 28, 25, 0.58);
+  --color-border: rgba(31, 28, 25, 0.12);
+  --color-accent: #8c7556;
+
+  /* Chapter 01 framed 3D aperture initial state (updated via scroll choreography) */
+  --frame-top: 72svh;
+  --frame-right: 8vw;
+  --frame-bottom: 0svh;
+  --frame-left: 8vw;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 6rem;
+
+  /* Layout */
+  --max-width-content: 72rem;
+  --header-height: 4.25rem;
+
+  /* Z-index layers */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-navigation: 20;
+}

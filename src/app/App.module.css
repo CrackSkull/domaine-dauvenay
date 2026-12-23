@@ -1,0 +1,35 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.canvasLayer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+  clip-path: inset(
+    var(--frame-top, 72svh)
+    var(--frame-right, 8vw)
+    var(--frame-bottom, 0svh)
+    var(--frame-left, 8vw)
+  );
+  will-change: clip-path;
+}
+
+.contentLayer {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.contentLayer > section {
+  scroll-margin-top: var(--header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvasLayer {
+    clip-path: inset(0 0 0 0);
+    will-change: auto;
+  }
+}
